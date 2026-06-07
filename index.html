@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Trilha Inicial de Contabilidade - Professor Moreira</title>
+<style>
+:root{
+  --azul:#061b3a;
+  --azul2:#0b2f66;
+  --azul3:#123e7c;
+  --verde:#16a34a;
+  --vermelho:#dc2626;
+  --amarelo:#f5c542;
+  --cinza:#f3f6fb;
+  --texto:#111827;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#061b3a,#0b2f66);
+  color:var(--texto);
+}
+.app{
+  width:100%;
+  max-width:430px;
+  min-height:100vh;
+  margin:0 auto;
+  background:var(--cinza);
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  overflow:hidden;
+}
+.header{
+  background:var(--azul);
+  color:white;
+  padding:13px 12px 9px;
+  text-align:center;
+  border-bottom:5px solid var(--amarelo);
+}
+.header h1{
+  margin:0;
+  font-size:20px;
+  line-height:1.15;
+  text-transform:uppercase;
+}
+.header p{
+  margin:5px 0 0;
+  font-size:12px;
+  font-weight:bold;
+}
+.progress-wrap{
+  background:#dbe4f0;
+  height:10px;
+}
+.progress{
+  background:var(--amarelo);
+  height:10px;
+  width:0%;
+  transition:.3s;
+}
+.screen{
+  display:none;
+  padding:16px 14px 96px;
+  flex:1;
+  overflow-y:auto;
+}
+.screen.active{display:block}
+.card{
+  background:white;
+  border-radius:18px;
+  padding:17px;
+  box-shadow:0 8px 20px rgba(0,0,0,.13);
+  border:2px solid #d7e1f0;
+}
+.big-emoji{
+  font-size:52px;
+  text-align:center;
+  margin:4px 0 8px;
+}
+h2{
+  margin:6px 0 12px;
+  font-size:27px;
+  text-align:center;
+  color:var(--azul);
+  line-height:1.08;
+}
+h3{
+  margin:14px 0 8px;
+  font-size:22px;
+  color:var(--azul2);
+}
+p,li{
+  font-size:20px;
+  line-height:1.35;
+}
+ul{padding-left:22px}
+input{
+  width:100%;
+  border:2px solid #b6c4d8;
+  border-radius:14px;
+  padding:14px;
+  font-size:20px;
+  font-weight:bold;
+  outline:none;
+}
+input:focus{border-color:var(--azul2)}
+.highlight{
+  background:#fff3cd;
+  border-left:6px solid var(--amarelo);
+  padding:12px;
+  border-radius:12px;
+  font-size:20px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.info{
+  background:#e0ecff;
+  border-left:6px solid var(--azul2);
+  padding:12px;
+  border-radius:12px;
+  font-size:19px;
+  font-weight:bold;
+  margin:12px 0;
+}
+.formula{
+  background:var(--azul);
+  color:white;
+  padding:14px;
+  border-radius:14px;
+  text-align:center;
+  font-size:26px;
+  font-weight:bold;
+  margin:14px 0;
+}
+.small{
+  font-size:14px;
+  color:#374151;
+}
+.footer{
+  position:absolute;
+  bottom:0;
+  left:0;
+  right:0;
+  background:var(--azul);
+  color:white;
+  text-align:center;
+  padding:8px 8px 10px;
+  font-size:12px;
+  font-weight:bold;
+}
+.nav{
+  position:absolute;
+  left:0;
+  right:0;
+  bottom:34px;
+  display:flex;
+  gap:7px;
+  padding:8px;
+  background:rgba(243,246,251,.96);
+}
+button{
+  border:0;
+  border-radius:12px;
+  padding:12px 9px;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+button:disabled{
+  opacity:.45;
+  cursor:not-allowed;
+}
+.btn{
+  flex:1;
+  background:var(--azul2);
+  color:white;
+}
+.btn.secondary{background:#64748b}
+.btn.red{background:var(--vermelho)}
+.btn.green{background:var(--verde)}
+.btn.yellow{background:var(--amarelo);color:#111}
+.start-btn{
+  width:100%;
+  margin-top:10px;
+  font-size:19px;
+  padding:15px;
+}
+.grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  border:2px solid #111;
+  background:white;
+  margin:12px 0;
+}
+.box{
+  min-height:95px;
+  border:1px solid #111;
+  padding:8px;
+  font-size:14px;
+  font-weight:bold;
+}
+.box.big{min-height:168px}
+.label{
+  font-size:16px;
+  font-weight:bold;
+}
+.center{text-align:center}
+.gigante{
+  font-size:29px;
+  font-weight:900;
+  text-align:center;
+  line-height:1.18;
+}
+.blue{color:var(--azul2)}
+.option{
+  display:block;
+  width:100%;
+  text-align:left;
+  background:white;
+  color:#111;
+  border:2px solid #cbd5e1;
+  margin:10px 0;
+  font-size:18px;
+  line-height:1.25;
+}
+.option.correct{background:#dcfce7;border-color:#16a34a}
+.option.wrong{background:#fee2e2;border-color:#dc2626}
+.feedback{
+  display:none;
+  padding:12px;
+  border-radius:12px;
+  font-size:19px;
+  font-weight:bold;
+  margin-top:12px;
+}
+.feedback.show{display:block}
+.feedback.ok{background:#dcfce7;color:#14532d}
+.feedback.no{background:#fee2e2;color:#7f1d1d}
+.quiz-title{
+  background:#e0ecff;
+  border-radius:12px;
+  padding:10px;
+  text-align:center;
+  font-weight:bold;
+  color:var(--azul);
+  margin-bottom:12px;
+}
+.badge{
+  display:inline-block;
+  background:#e0ecff;
+  color:var(--azul);
+  padding:8px 10px;
+  border-radius:999px;
+  font-weight:bold;
+  margin:4px;
+}
+.scorebox{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin:12px 0;
+}
+.scoreitem{
+  background:#e0ecff;
+  padding:12px;
+  border-radius:14px;
+  text-align:center;
+  font-size:18px;
+  font-weight:bold;
+  color:var(--azul);
+}
+.phase{
+  background:#061b3a;
+  color:#fff;
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+}
+.phase h2{color:#fff}
+.phase p{font-size:21px;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <h1>Trilha Inicial de Contabilidade</h1>
+    <p>Curso de Contabilidade Professor Moreira</p>
+  </div>
+  <div class="progress-wrap"><div class="progress" id="progress"></div></div>
+
+  <section class="screen active" id="inicio">
+    <div class="card">
+      <div class="big-emoji">📚</div>
+      <h2>Para Começar a Gostar de Contabilidade</h2>
+      <p class="center"><b>Antes de iniciar, envie seu nome ao Professor Moreira pelo WhatsApp.</b></p>
+      <input id="studentName" placeholder="Digite seu nome completo">
+      <button class="btn yellow start-btn" onclick="sendStartName()">📲 Enviar nome ao professor</button>
+      <div class="info" id="nameStatus">🔒 A trilha será liberada após clicar em “Enviar nome ao professor”.</div>
+      <button class="btn green start-btn" id="startTrailBtn" onclick="startTrail()" disabled>🚀 Iniciar Trilha</button>
+      <button class="btn secondary start-btn" onclick="continueTrail()">▶️ Continuar de onde parei</button>
+      <div class="highlight">
+        🎯 Conceitos iniciais<br>
+        ⚖️ Balanço Patrimonial<br>
+        🔁 Origens e aplicações<br>
+        🧠 Natureza das contas<br>
+        🏆 Quiz final com 25 questões
+      </div>
+    </div>
+  </section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 1</h2><p>Conceitos Fundamentais da Contabilidade</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">📘</div><h2>Conceito</h2><p>A Contabilidade é a ciência que estuda, controla e registra o patrimônio das entidades.</p><div class="highlight">Ela ajuda a entender o que a entidade possui, deve, ganha e gasta.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🔬</div><h2>Ciência Social</h2><p>A Contabilidade pertence à área das Ciências Sociais Aplicadas.</p><div class="highlight">Ela se relaciona com administração, economia, direito e gestão.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🎯</div><h2>Objeto</h2><p>O objeto da Contabilidade é o <b>patrimônio</b>.</p><div class="formula">Patrimônio = bens + direitos + obrigações</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">✅</div><h2>Finalidade</h2><p>A finalidade da Contabilidade é fornecer informações úteis aos seus usuários.</p><div class="highlight">Essas informações ajudam no controle, na tomada de decisão e na prestação de contas.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🏢</div><h2>Campo de Aplicação</h2><p>A Contabilidade pode ser aplicada em entidades com ou sem fins lucrativos.</p><ul><li>Empresas</li><li>Associações</li><li>Governos</li><li>Condomínios</li><li>Instituições religiosas</li></ul></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">👥</div><h2>Usuários</h2><p>São pessoas ou entidades que utilizam as informações contábeis.</p><div class="highlight">Internos: administradores e gestores.<br>Externos: investidores, credores, governo e fornecedores.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">⚙️</div><h2>Função Administrativa</h2><p>Controla o patrimônio qualitativamente e quantitativamente.</p><div class="highlight">Qualitativo: o que existe.<br>Quantitativo: quanto vale.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">💰</div><h2>Função Econômica</h2><p>Apura o resultado da entidade.</p><div class="formula">Resultado = lucro ou prejuízo</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🧾</div><h2>Escrituração</h2><p>É o registro dos fatos contábeis.</p><div class="highlight">Tudo que altera o patrimônio deve ser registrado.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">📊</div><h2>Demonstrações Contábeis</h2><p>São relatórios elaborados com base na escrituração.</p><ul><li>Balanço Patrimonial</li><li>DRE</li><li>DFC</li><li>DMPL</li><li>DVA, quando exigida</li></ul></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🔎</div><h2>Análise de Balanços</h2><p>É o estudo das demonstrações contábeis por meio de índices e comparações.</p><div class="highlight">Ajuda a avaliar liquidez, endividamento, rentabilidade e desempenho.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🛡️</div><h2>Auditoria</h2><p>É o exame de documentos, livros, registros e demonstrações contábeis.</p><div class="highlight">Busca aumentar a confiança nas informações apresentadas.</div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 2</h2><p>Patrimônio</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">📦</div><h2>Bens</h2><p>São itens que pertencem à entidade e podem ser avaliados em dinheiro.</p><div class="highlight">Exemplos: dinheiro, máquinas, veículos, imóveis e estoques.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">📄</div><h2>Direitos</h2><p>São valores que a entidade tem a receber de terceiros.</p><div class="highlight">Exemplos: clientes, duplicatas a receber, impostos a recuperar.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">💳</div><h2>Obrigações</h2><p>São dívidas ou compromissos que a entidade deve pagar.</p><div class="highlight">Exemplos: fornecedores, salários a pagar, empréstimos e impostos a recolher.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">📌</div><h2>Ativo</h2><p>Representa os bens e direitos da entidade.</p><div class="highlight">Ativo é aquilo que a entidade possui ou tem a receber.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">💳</div><h2>Passivo</h2><p>Representa as obrigações da entidade.</p><div class="highlight">Passivo é aquilo que a entidade deve a terceiros.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🏛️</div><h2>Patrimônio Líquido</h2><p>Representa a riqueza própria da entidade.</p><div class="formula">PL = Ativo − Passivo</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">⚖️</div><h2>Equação Fundamental</h2><p>O Balanço Patrimonial obedece à equação:</p><div class="formula">Ativo = Passivo + PL</div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 3</h2><p>Configuração do Balanço Patrimonial</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">⚖️</div><h2>Balanço Patrimonial</h2><div class="grid"><div class="box big"><span class="label">ATIVO</span></div><div><div class="box"><span class="label">PASSIVO</span></div><div class="box"><span class="label">PL</span></div></div><div class="box"><span class="label">TOTAL</span></div><div class="box"><span class="label">TOTAL</span></div></div><div class="highlight">O lado esquerdo é o Ativo. O lado direito é Passivo + PL.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🟦</div><h2>Ativo Circulante</h2><p>São bens e direitos realizáveis no curto prazo.</p><div class="highlight">Exemplos: caixa, bancos, clientes e estoques.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🏗️</div><h2>Ativo Não Circulante</h2><p>São bens e direitos realizáveis no longo prazo ou permanentes.</p><div class="highlight">Inclui: realizável a longo prazo, investimentos, imobilizado e intangível.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🟥</div><h2>Passivo Circulante</h2><p>São obrigações exigíveis no curto prazo.</p><div class="highlight">Exemplos: fornecedores, salários a pagar e impostos a recolher.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🧱</div><h2>Passivo Não Circulante</h2><p>São obrigações exigíveis no longo prazo.</p><div class="highlight">Exemplo: empréstimos e financiamentos de longo prazo.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🏦</div><h2>Grupos do PL</h2><p>O Patrimônio Líquido apresenta as contas dos sócios e dos resultados acumulados.</p><div class="highlight">Capital Social, Reservas, Ajustes de Avaliação Patrimonial, Ações em Tesouraria e Prejuízos Acumulados.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🧱</div><h2>Estrutura Completa</h2><div class="grid"><div class="box big"><b>ATIVO</b><br><br>Ativo Circulante<br><br>Ativo Não Circulante<br>- RLP<br>- Investimentos<br>- Imobilizado<br>- Intangível</div><div><div class="box"><b>PASSIVO</b><br><br>Passivo Circulante<br>Passivo Não Circulante</div><div class="box"><b>PL</b><br>Capital Social<br>Reservas<br>Lucros/Prejuízos</div></div><div class="box"><b>TOTAL</b></div><div class="box"><b>TOTAL</b></div></div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 4</h2><p>Origens e Aplicações de Recursos</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">🔁</div><h2>Aplicações e Origens</h2><div class="grid"><div class="box big center"><b>ATIVO</b><br><br><span class="gigante blue">APLICAÇÕES<br>DE RECURSOS</span></div><div><div class="box center"><b>PASSIVO</b><br><br><span class="gigante blue">ORIGENS</span></div><div class="box center"><b>PL</b><br><br><span class="gigante blue">ORIGENS</span></div></div><div class="box"><b>TOTAL</b></div><div class="box"><b>TOTAL</b></div></div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">📥</div><h2>Ativo</h2><p>O Ativo também pode ser chamado de:</p><div class="highlight">✅ Patrimônio Bruto<br>✅ Capital Aplicado<br>✅ Aplicação de Recursos</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">📤</div><h2>Passivo</h2><p>O Passivo também pode ser chamado de:</p><div class="highlight">✅ Capital de Terceiros<br>✅ Capital Alheio<br>✅ Recursos de Terceiros<br>✅ Passivo Exigível</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🏦</div><h2>PL</h2><p>O Patrimônio Líquido também pode ser chamado de:</p><div class="highlight">✅ Capital Próprio<br>✅ Recursos Próprios<br>✅ Situação Líquida<br>✅ Riqueza Líquida</div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 5</h2><p>Natureza das Contas</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">➕</div><h2>Débito</h2><p>Na Contabilidade, débito não significa necessariamente dívida.</p><div class="highlight">Débito é um lado do lançamento contábil.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">➖</div><h2>Crédito</h2><p>Crédito também é um lado do lançamento contábil.</p><div class="highlight">As contas aumentam ou diminuem conforme sua natureza.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">⬆️</div><h2>Natureza Devedora</h2><p>Ativo e Despesa têm natureza devedora.</p><div class="formula">Aumentam a débito<br>Diminuem a crédito</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">⬆️</div><h2>Natureza Credora</h2><p>Passivo, PL e Receita têm natureza credora.</p><div class="formula">Aumentam a crédito<br>Diminuem a débito</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">⚠️</div><h2>Contas Retificadoras</h2><p>As contas retificadoras têm natureza contrária ao grupo que corrigem.</p><div class="highlight">Exemplo: Depreciação Acumulada reduz o Ativo, por isso tem natureza credora.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">💵</div><h2>Receita</h2><p>Receita aumenta o patrimônio líquido.</p><div class="highlight">Receita tem natureza credora.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">💸</div><h2>Despesa</h2><p>Despesa reduz o patrimônio líquido.</p><div class="highlight">Despesa tem natureza devedora.</div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🚩</div><h2>Fase 6</h2><p>Situações Patrimoniais</p></div></section>
+
+  <section class="screen"><div class="card"><div class="big-emoji">🙂</div><h2>Situação Positiva</h2><p>Quando o ativo é maior que o passivo, existe riqueza própria.</p><div class="formula">A &gt; P<br>PL &gt; 0</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">😊</div><h2>Sem Dívidas</h2><p>Quando o passivo é zero:</p><div class="formula">A = PL</div><div class="highlight">Todo o patrimônio pertence aos sócios.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">😐</div><h2>Situação Nula</h2><p>Quando o ativo é igual ao passivo:</p><div class="formula">A = P<br>PL = 0</div><div class="highlight">Não existe riqueza própria.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🚨</div><h2>Passivo a Descoberto</h2><p>Quando o passivo é maior que o ativo:</p><div class="formula">A &lt; P<br>PL &lt; 0</div><div class="highlight">A entidade tem obrigações maiores que seus bens e direitos.</div></div></section>
+  <section class="screen"><div class="card"><div class="big-emoji">🧠</div><h2>Resumo Matador</h2><div class="highlight">Ativo = bens + direitos<br>Passivo = obrigações<br>PL = riqueza própria<br>Ativo = aplicação de recursos<br>Passivo + PL = origem de recursos</div></div></section>
+
+  <section class="screen"><div class="phase"><div class="big-emoji">🏆</div><h2>Desafio Final</h2><p>25 questões para fixar a base da Contabilidade.</p><button class="btn yellow start-btn" onclick="next()">Começar o Quiz ➡️</button></div></section>
+
+  <!-- QUIZ 25 -->
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 1/25</div><h2>O objeto da Contabilidade é:</h2><button class="option" onclick="answer(this,'a')">A) O lucro</button><button class="option" onclick="answer(this,'b')">B) O patrimônio</button><button class="option" onclick="answer(this,'c')">C) A empresa</button><button class="option" onclick="answer(this,'d')">D) O dinheiro</button><div class="feedback">Resposta: B. O objeto da Contabilidade é o patrimônio.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 2/25</div><h2>A finalidade da Contabilidade é:</h2><button class="option" onclick="answer(this,'a')">A) Fornecer informações úteis</button><button class="option" onclick="answer(this,'b')">B) Apenas calcular imposto</button><button class="option" onclick="answer(this,'c')">C) Apenas registrar vendas</button><button class="option" onclick="answer(this,'d')">D) Substituir a administração</button><div class="feedback">Resposta: A. A Contabilidade fornece informações para controle e decisão.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 3/25</div><h2>A Contabilidade é uma ciência:</h2><button class="option" onclick="answer(this,'a')">A) Exata pura</button><button class="option" onclick="answer(this,'b')">B) Biológica</button><button class="option" onclick="answer(this,'c')">C) Social aplicada</button><button class="option" onclick="answer(this,'d')">D) Natural</button><div class="feedback">Resposta: C. A Contabilidade pertence às Ciências Sociais Aplicadas.</div></div></section>
+  <section class="screen quiz" data-answer="d"><div class="card"><div class="quiz-title">Questão 4/25</div><h2>São usuários externos da Contabilidade:</h2><button class="option" onclick="answer(this,'a')">A) Apenas administradores</button><button class="option" onclick="answer(this,'b')">B) Apenas funcionários internos</button><button class="option" onclick="answer(this,'c')">C) Apenas sócios gerentes</button><button class="option" onclick="answer(this,'d')">D) Investidores, credores e governo</button><div class="feedback">Resposta: D. Investidores, credores e governo são exemplos de usuários externos.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 5/25</div><h2>Escrituração é:</h2><button class="option" onclick="answer(this,'a')">A) Análise de índices</button><button class="option" onclick="answer(this,'b')">B) Registro dos fatos contábeis</button><button class="option" onclick="answer(this,'c')">C) Auditoria externa</button><button class="option" onclick="answer(this,'d')">D) Distribuição de lucros</button><div class="feedback">Resposta: B. Escrituração é o registro dos fatos contábeis.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 6/25</div><h2>O Ativo representa:</h2><button class="option" onclick="answer(this,'a')">A) Bens e direitos</button><button class="option" onclick="answer(this,'b')">B) Obrigações</button><button class="option" onclick="answer(this,'c')">C) Apenas dívidas</button><button class="option" onclick="answer(this,'d')">D) Apenas receitas</button><div class="feedback">Resposta: A. Ativo é formado por bens e direitos.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 7/25</div><h2>O Passivo representa:</h2><button class="option" onclick="answer(this,'a')">A) Bens</button><button class="option" onclick="answer(this,'b')">B) Direitos</button><button class="option" onclick="answer(this,'c')">C) Obrigações</button><button class="option" onclick="answer(this,'d')">D) Lucros</button><div class="feedback">Resposta: C. Passivo representa obrigações da entidade.</div></div></section>
+  <section class="screen quiz" data-answer="d"><div class="card"><div class="quiz-title">Questão 8/25</div><h2>A fórmula do Patrimônio Líquido é:</h2><button class="option" onclick="answer(this,'a')">A) PL = Passivo − Ativo</button><button class="option" onclick="answer(this,'b')">B) PL = Receita − Despesa</button><button class="option" onclick="answer(this,'c')">C) PL = Ativo + Passivo</button><button class="option" onclick="answer(this,'d')">D) PL = Ativo − Passivo</button><div class="feedback">Resposta: D. PL é a diferença entre Ativo e Passivo.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 9/25</div><h2>Clientes é exemplo de:</h2><button class="option" onclick="answer(this,'a')">A) Obrigação</button><button class="option" onclick="answer(this,'b')">B) Direito</button><button class="option" onclick="answer(this,'c')">C) Despesa</button><button class="option" onclick="answer(this,'d')">D) Receita</button><div class="feedback">Resposta: B. Clientes representa valor a receber, portanto é direito.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 10/25</div><h2>Fornecedores é exemplo de:</h2><button class="option" onclick="answer(this,'a')">A) Obrigação</button><button class="option" onclick="answer(this,'b')">B) Direito</button><button class="option" onclick="answer(this,'c')">C) Bem</button><button class="option" onclick="answer(this,'d')">D) Patrimônio líquido</button><div class="feedback">Resposta: A. Fornecedores representa uma obrigação a pagar.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 11/25</div><h2>A equação fundamental do Balanço é:</h2><button class="option" onclick="answer(this,'a')">A) Ativo = Receita + Despesa</button><button class="option" onclick="answer(this,'b')">B) Passivo = Ativo + PL</button><button class="option" onclick="answer(this,'c')">C) Ativo = Passivo + PL</button><button class="option" onclick="answer(this,'d')">D) PL = Passivo + Receita</button><div class="feedback">Resposta: C. Ativo sempre corresponde a Passivo + PL.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 12/25</div><h2>O Ativo fica no Balanço:</h2><button class="option" onclick="answer(this,'a')">A) Do lado esquerdo</button><button class="option" onclick="answer(this,'b')">B) Do lado direito</button><button class="option" onclick="answer(this,'c')">C) Fora do balanço</button><button class="option" onclick="answer(this,'d')">D) Apenas na DRE</button><div class="feedback">Resposta: A. Tradicionalmente, o Ativo aparece no lado esquerdo do Balanço.</div></div></section>
+  <section class="screen quiz" data-answer="d"><div class="card"><div class="quiz-title">Questão 13/25</div><h2>Passivo e PL ficam no Balanço:</h2><button class="option" onclick="answer(this,'a')">A) Do lado esquerdo</button><button class="option" onclick="answer(this,'b')">B) Na DRE</button><button class="option" onclick="answer(this,'c')">C) Apenas no ativo</button><button class="option" onclick="answer(this,'d')">D) Do lado direito</button><div class="feedback">Resposta: D. Passivo e PL aparecem no lado direito do Balanço.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 14/25</div><h2>Caixa e bancos normalmente ficam no:</h2><button class="option" onclick="answer(this,'a')">A) Passivo Não Circulante</button><button class="option" onclick="answer(this,'b')">B) Ativo Circulante</button><button class="option" onclick="answer(this,'c')">C) Patrimônio Líquido</button><button class="option" onclick="answer(this,'d')">D) Resultado</button><div class="feedback">Resposta: B. Caixa e bancos são bens de curto prazo, classificados no Ativo Circulante.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 15/25</div><h2>Empréstimo de longo prazo normalmente fica no:</h2><button class="option" onclick="answer(this,'a')">A) Ativo Circulante</button><button class="option" onclick="answer(this,'b')">B) Estoque</button><button class="option" onclick="answer(this,'c')">C) Passivo Não Circulante</button><button class="option" onclick="answer(this,'d')">D) Imobilizado</button><div class="feedback">Resposta: C. Obrigações de longo prazo ficam no Passivo Não Circulante.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 16/25</div><h2>O Ativo também é chamado de:</h2><button class="option" onclick="answer(this,'a')">A) Aplicação de recursos</button><button class="option" onclick="answer(this,'b')">B) Capital de terceiros</button><button class="option" onclick="answer(this,'c')">C) Passivo exigível</button><button class="option" onclick="answer(this,'d')">D) Capital alheio</button><div class="feedback">Resposta: A. O Ativo representa onde os recursos foram aplicados.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 17/25</div><h2>Passivo + PL representam:</h2><button class="option" onclick="answer(this,'a')">A) Aplicações de recursos</button><button class="option" onclick="answer(this,'b')">B) Origens de recursos</button><button class="option" onclick="answer(this,'c')">C) Despesas</button><button class="option" onclick="answer(this,'d')">D) Direitos</button><div class="feedback">Resposta: B. Passivo e PL mostram de onde vieram os recursos.</div></div></section>
+  <section class="screen quiz" data-answer="d"><div class="card"><div class="quiz-title">Questão 18/25</div><h2>Capital de terceiros corresponde ao:</h2><button class="option" onclick="answer(this,'a')">A) Ativo</button><button class="option" onclick="answer(this,'b')">B) Caixa</button><button class="option" onclick="answer(this,'c')">C) Capital social</button><button class="option" onclick="answer(this,'d')">D) Passivo</button><div class="feedback">Resposta: D. Capital de terceiros é o Passivo exigível.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 19/25</div><h2>Capital próprio corresponde ao:</h2><button class="option" onclick="answer(this,'a')">A) Patrimônio Líquido</button><button class="option" onclick="answer(this,'b')">B) Passivo Circulante</button><button class="option" onclick="answer(this,'c')">C) Estoque</button><button class="option" onclick="answer(this,'d')">D) Fornecedores</button><div class="feedback">Resposta: A. Capital próprio é o Patrimônio Líquido.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 20/25</div><h2>Ativo e Despesa têm natureza:</h2><button class="option" onclick="answer(this,'a')">A) Credora</button><button class="option" onclick="answer(this,'b')">B) Nula</button><button class="option" onclick="answer(this,'c')">C) Devedora</button><button class="option" onclick="answer(this,'d')">D) Inversa</button><div class="feedback">Resposta: C. Ativo e Despesa têm natureza devedora.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 21/25</div><h2>Passivo, PL e Receita têm natureza:</h2><button class="option" onclick="answer(this,'a')">A) Devedora</button><button class="option" onclick="answer(this,'b')">B) Credora</button><button class="option" onclick="answer(this,'c')">C) Nula</button><button class="option" onclick="answer(this,'d')">D) Apenas econômica</button><div class="feedback">Resposta: B. Passivo, PL e Receita têm natureza credora.</div></div></section>
+  <section class="screen quiz" data-answer="a"><div class="card"><div class="quiz-title">Questão 22/25</div><h2>Depreciação acumulada, em regra, é conta:</h2><button class="option" onclick="answer(this,'a')">A) Retificadora do Ativo</button><button class="option" onclick="answer(this,'b')">B) Aumentativa do Ativo</button><button class="option" onclick="answer(this,'c')">C) Receita</button><button class="option" onclick="answer(this,'d')">D) Direito</button><div class="feedback">Resposta: A. Depreciação acumulada reduz o valor do Ativo.</div></div></section>
+  <section class="screen quiz" data-answer="d"><div class="card"><div class="quiz-title">Questão 23/25</div><h2>Quando A &gt; P, temos:</h2><button class="option" onclick="answer(this,'a')">A) PL negativo</button><button class="option" onclick="answer(this,'b')">B) Passivo a descoberto</button><button class="option" onclick="answer(this,'c')">C) PL igual a zero</button><button class="option" onclick="answer(this,'d')">D) PL positivo</button><div class="feedback">Resposta: D. Se o Ativo é maior que o Passivo, o PL é positivo.</div></div></section>
+  <section class="screen quiz" data-answer="c"><div class="card"><div class="quiz-title">Questão 24/25</div><h2>Quando A = P, temos:</h2><button class="option" onclick="answer(this,'a')">A) PL positivo</button><button class="option" onclick="answer(this,'b')">B) PL negativo</button><button class="option" onclick="answer(this,'c')">C) PL igual a zero</button><button class="option" onclick="answer(this,'d')">D) Receita líquida</button><div class="feedback">Resposta: C. Se Ativo e Passivo são iguais, o PL é zero.</div></div></section>
+  <section class="screen quiz" data-answer="b"><div class="card"><div class="quiz-title">Questão 25/25</div><h2>Quando A &lt; P, temos:</h2><button class="option" onclick="answer(this,'a')">A) Situação positiva</button><button class="option" onclick="answer(this,'b')">B) Passivo a descoberto</button><button class="option" onclick="answer(this,'c')">C) PL positivo</button><button class="option" onclick="answer(this,'d')">D) Ativo maior que passivo</button><div class="feedback">Resposta: B. Quando o Passivo é maior que o Ativo, há passivo a descoberto.</div></div></section>
+
+  <section class="screen">
+    <div class="card">
+      <div class="big-emoji">🏆</div>
+      <h2 id="finalTitle">Parabéns!</h2>
+      <p class="center"><b>Você concluiu a Trilha Inicial de Contabilidade.</b></p>
+      <div class="scorebox">
+        <div class="scoreitem" id="scoreHits">Acertos: 0/25</div>
+        <div class="scoreitem" id="scorePercent">Aproveitamento: 0%</div>
+      </div>
+      <div class="highlight">Contabilidade se aprende com repetição, questões e revisão constante.</div>
+      <button class="btn green start-btn" onclick="sendFinalResult()">📲 Enviar resultado ao Professor</button>
+      <button class="btn yellow start-btn" onclick="restartAll()">🔄 Estudar novamente</button>
+    </div>
+  </section>
+
+  <div class="nav">
+    <button class="btn secondary" onclick="prev()">⬅️ Voltar</button>
+    <button class="btn red" onclick="go(0)">🏠 Início</button>
+    <button class="btn" onclick="next()">Próxima ➡️</button>
+  </div>
+  <div class="footer">Curso de Contabilidade Professor Moreira • WhatsApp: (61) 98532-3574</div>
+</div>
+
+<script>
+let current = 0;
+let started = localStorage.getItem('trilha_pm_nome_enviado') === 'sim';
+let studentName = localStorage.getItem('trilha_pm_nome') || '';
+let hits = parseInt(localStorage.getItem('trilha_pm_hits') || '0');
+let answered = JSON.parse(localStorage.getItem('trilha_pm_answered') || '{}');
+
+const professorPhone = '5561985323574';
+const screens = document.querySelectorAll('.screen');
+const progress = document.getElementById('progress');
+const nameInput = document.getElementById('studentName');
+const startTrailBtn = document.getElementById('startTrailBtn');
+const nameStatus = document.getElementById('nameStatus');
+
+nameInput.value = studentName;
+if(started){
+  startTrailBtn.disabled = false;
+  nameStatus.innerHTML = '✅ Nome enviado ao professor. Trilha liberada.';
+}
+
+function save(){
+  localStorage.setItem('trilha_pm_tela', current);
+  localStorage.setItem('trilha_pm_hits', hits);
+  localStorage.setItem('trilha_pm_answered', JSON.stringify(answered));
+}
+function update(){
+  screens.forEach((s,i)=>s.classList.toggle('active', i===current));
+  progress.style.width = ((current)/(screens.length-1)*100) + '%';
+  updateFinal();
+  save();
+}
+function go(i){
+  if(i > 0 && !started){
+    alert('Primeiro envie seu nome ao Professor Moreira pelo WhatsApp.');
+    return;
+  }
+  current = Math.max(0, Math.min(i, screens.length-1));
+  update();
+}
+function next(){ go(current+1); }
+function prev(){ go(current-1); }
+
+function sendStartName(){
+  const name = nameInput.value.trim();
+  if(!name){
+    alert('Digite seu nome completo para liberar a trilha.');
+    return;
+  }
+  studentName = name;
+  localStorage.setItem('trilha_pm_nome', name);
+  localStorage.setItem('trilha_pm_nome_enviado', 'sim');
+  started = true;
+  startTrailBtn.disabled = false;
+  nameStatus.innerHTML = '✅ Nome enviado ao professor. Agora a trilha está liberada.';
+  const msg = `Olá Professor Moreira!\n\nMeu nome é ${name}.\n\nEstou iniciando a Trilha Inicial de Contabilidade.`;
+  window.open(`https://wa.me/${professorPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function startTrail(){
+  if(!started){
+    alert('Primeiro envie seu nome ao professor.');
+    return;
+  }
+  go(1);
+}
+function continueTrail(){
+  if(!started){
+    alert('Primeiro envie seu nome ao professor.');
+    return;
+  }
+  const saved = parseInt(localStorage.getItem('trilha_pm_tela') || '1');
+  go(saved);
+}
+function answer(btn, val){
+  const quiz = btn.closest('.quiz');
+  const quizIndex = Array.from(document.querySelectorAll('.quiz')).indexOf(quiz) + 1;
+  if(answered[quizIndex]) return;
+
+  const correct = quiz.dataset.answer;
+  const options = quiz.querySelectorAll('.option');
+  const feedback = quiz.querySelector('.feedback');
+
+  options.forEach(o => o.disabled = true);
+
+  if(val === correct){
+    btn.classList.add('correct');
+    feedback.classList.add('ok');
+    hits++;
+  } else {
+    btn.classList.add('wrong');
+    feedback.classList.add('no');
+    options.forEach(o => {
+      if(o.getAttribute('onclick').includes("'" + correct + "'")){
+        o.classList.add('correct');
+      }
+    });
+  }
+  feedback.classList.add('show');
+  answered[quizIndex] = val;
+  save();
+}
+function updateFinal(){
+  const percent = Math.round((hits/25)*100);
+  const title = document.getElementById('finalTitle');
+  const scoreHits = document.getElementById('scoreHits');
+  const scorePercent = document.getElementById('scorePercent');
+  if(title) title.innerHTML = `Parabéns, ${studentName || 'Aluno'}!`;
+  if(scoreHits) scoreHits.innerHTML = `Acertos: ${hits}/25`;
+  if(scorePercent) scorePercent.innerHTML = `Aproveitamento: ${percent}%`;
+}
+function sendFinalResult(){
+  const percent = Math.round((hits/25)*100);
+  const name = studentName || nameInput.value.trim() || 'Aluno';
+  const msg = `Professor Moreira,\n\n${name} concluiu a Trilha Inicial de Contabilidade.\n\nAcertos: ${hits} de 25\nAproveitamento: ${percent}%`;
+  window.open(`https://wa.me/${professorPhone}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+function restartAll(){
+  if(confirm('Deseja reiniciar a trilha e zerar o quiz?')){
+    hits = 0;
+    answered = {};
+    localStorage.setItem('trilha_pm_hits','0');
+    localStorage.setItem('trilha_pm_answered','{}');
+    localStorage.setItem('trilha_pm_tela','1');
+    location.reload();
+  }
+}
+const savedTela = localStorage.getItem('trilha_pm_tela');
+if(savedTela !== null && started){
+  current = parseInt(savedTela) || 0;
+}
+update();
+</script>
+</body>
+</html>
